@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>愿板 · 可复验的许愿式硬件开发</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#132d31;font:15px/1.55 'Microsoft YaHei','Segoe UI',sans-serif;--teal:#006e61;--orange:#c84b28;--l:#d2d9d4}
+header,main,footer{max-width:1560px;margin:auto;padding-inline:4vw}header,.row,footer,nav{display:flex;align-items:center;justify-content:space-between}
+header{height:80px;gap:22px;border-bottom:1px solid var(--l)}.name{display:flex;align-items:center;gap:11px;font-weight:700;font-size:23px}.name i{font:600 14px Consolas;letter-spacing:.09em}.grow{flex:1}
+header .label{font:600 13px Consolas;color:var(--teal);letter-spacing:.1em}.dim{font-size:13px;color:#526862}.brand{width:34px;height:34px;background:var(--teal);border-radius:8px;position:relative;display:inline-block}.brand:before{content:'';position:absolute;inset:7px;border-radius:50%;border:3px solid white}.brand:after{content:'';position:absolute;left:16px;top:15px;width:14px;border:2px solid #f7c478;transform:rotate(-44deg);transform-origin:0 0}
+main{display:grid;grid-template-columns:40% 1fr;gap:4.2%;padding-block:4vh;min-height:calc(100vh - 136px)}
+#desk{display:flex;flex-direction:column;justify-content:center;gap:20px}.eyebrow{font:600 13px Consolas;letter-spacing:.135em;color:var(--teal)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,2.6vw,43px);letter-spacing:.005em;margin:7px 0 8px;line-height:1.3}.summary{color:#48605e;font-size:15px;line-height:1.85}
+nav{border-bottom:1px solid #c9d3cc;gap:12px}nav span{flex:1;padding:10px 0;position:relative;font-weight:600;font-size:14px;color:#6c7776}nav .on{color:var(--teal)}nav .on:after{content:'';position:absolute;bottom:-1px;left:0;right:5px;height:2px;background:currentColor}nav .past:before{content:'✓ ';color:var(--teal)}
+button,textarea{font:inherit;color:inherit}button{border:0;cursor:pointer;padding:9px 14px;background:transparent;border-radius:6px}button:focus-visible,textarea:focus-visible{outline:3px solid #419688;outline-offset:2px}
+button:active{transform:translateY(1px)}button:disabled{opacity:.58;cursor:default}
+#form{background:white;border:1px solid var(--l);border-radius:13px;padding:16px 18px;box-shadow:0 5px 14px #0f3d3007}
+textarea{border:0;background:white;display:block;width:100%;height:80px;resize:none;padding:6px 0;font-size:17px;line-height:1.72;margin:5px 0 13px}
+#go{background:var(--teal);color:white;font-weight:600;padding:12px 18px;min-width:134px}#go.red{background:var(--orange)}#go:hover{filter:brightness(1.15)}
+#reset{font-size:13px;color:#475e5b;padding:3px 8px}#reset:hover{background:#e8eeec}
+#res{padding:2px 0;min-height:135px}#res h2{color:var(--teal);font-size:17px;margin-bottom:9px;letter-spacing:.01em}#res h2.fault{color:var(--orange)}#res p{font-size:14px;margin-top:5px}.mono{font:14px/1.65 Consolas,"Microsoft YaHei";color:#2d5456}
+#canvas{border:1px solid #d2dad5;border-radius:16px;min-height:570px;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:white}
+#bar{padding:15px 21px;border-bottom:1px solid #e3e7e2;gap:12px}.tabs{display:flex;align-items:center;gap:4px}.tabs button{font-weight:600;padding:7px 13px;font-size:13px}.tabs button.on{color:var(--teal);background:#e3f1ee}
+#view{display:grid;place-items:center;position:relative;min-height:384px;flex:1;background:radial-gradient(#c8d5ce .8px,transparent .94px),#f9fbf9;background-size:17px 17px}#view svg{position:absolute;width:98%;height:96%;inset:2% 1%}#view .empty{max-width:74%;text-align:center}.empty b{display:block;font-size:25px;margin-bottom:8px}#badge{font:600 13px Consolas,"Microsoft YaHei";letter-spacing:.04em;color:var(--teal)}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0;border-top:1px solid #dce2dc}#metrics div{padding:0 24px;display:grid;gap:3px}#metrics div+div{border-left:1px solid #dadeda}#metrics b{font:700 clamp(19px,1.6vw,25px) Consolas}#metrics small{color:#607570;font-size:13px}
+#path{display:block;border-top:1px solid #dce2dc;padding:12px 20px;color:#55706d;font:12px/1.55 Consolas,"Microsoft YaHei";overflow-wrap:anywhere}
+footer{height:56px;border-top:1px solid var(--l);color:#59706f;font-size:12.5px;gap:18px}
+.evidence{width:86%;background:#fefefe;border:1px solid var(--l);padding:25px;border-radius:12px}.evidence h3{font-size:20px;margin-bottom:12px}.evidence .row{padding:8px 1px;border-bottom:1px solid var(--l);font-size:14px}.ok{color:var(--teal)}.error{color:var(--orange)}
+@media(max-height:790px)and (min-width:900px){header{height:64px}main{padding-block:22px;min-height:calc(100vh - 113px)}#desk{gap:14px}#res{min-height:122px}footer{height:49px}#canvas{min-height:515px}#view{min-height:320px}}
+@media(max-width:930px){main{grid-template-columns:1fr;gap:18px;padding-top:22px}header{gap:12px}.label,.name i{display:none}.dim{font-size:12px}#res{min-height:0}#desk{gap:15px}#canvas{min-height:465px}#bar{padding:12px}.tabs button{padding:6px 8px}#metrics div{padding:0 12px}#metrics b{font-size:18px}#metrics small{font-size:11px}#view{min-height:315px}footer{height:auto;padding:18px 4vw;flex-wrap:wrap}}
+</style></head><body>
+<header><div class="name"><span class="brand"></span>愿板 <i>WISHPCB</i></div><span class="grow"></span><span class="label">AI AGENT &nbsp; / &nbsp; 01</span><span class="dim">#嘉立创EDA AI生态热身赛</span></header>
+<main><div id="desk">
+<div><div class="eyebrow">WISH → DESIGN → VERIFY</div><h1 id="headline">说出你想做的按键板</h1><p id="intro" class="summary">给硬件开发者的改板实验。从四键开始，扩展到六键，再验证接错一根线会发生什么。</p></div>
+<nav aria-label="进度"><span>01　新建</span><span>02　保位扩键</span><span>03　故障注入</span></nav>
+<div id="form"><div class="row"><label for="wish" class="dim">本轮输入</label><button id="reset">重新开始</button></div>
+<textarea id="wish" maxlength="240" spellcheck="false"></textarea><div class="row"><span id="tag" class="dim">限定模板 · 本机生成</span><button id="go">生成工程　↗</button></div></div>
+<div id="res" role="status"><h2>先说明验收标准</h2><p>按键按下接地，每键独立信号，控制器外接上拉。</p><p>生成原理图、双层 PCB、物料表和逐脚检查结果。</p><p class="mono">OMRON B3F-1000　/　12 mm 键距</p></div></div>
+<div id="canvas"><div class="row" id="bar"><div class="tabs"><button class="on" data-tab="0">PCB</button><button data-tab="1">引脚图</button><button data-tab="2">检查记录</button></div><span id="badge">等待输入</span></div>
+<div id="view"></div><div id="metrics"></div><div id="path">工程将写入会话专属目录</div></div></main>
+<footer><span>本地复现使用固定意图解析器。模型版通过 Agent 技能生成同一份 JSON。</span><span>WishPCB　·　原型 0.1　 /　工程预览</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+let S,tab=0,busy=false;
+function tx(x,y,v,size=1.2,col='#e9f7ed',weight=600){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+col+'" font-family="Consolas,Microsoft YaHei" font-size="'+size+'" font-weight="'+weight+'">'+v+'</text>'}
+function path(d,c='#1d4943',w=.12,extra=''){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+extra+'/>'}
+function dot(x,y,r,c,more=''){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+more+'/>'}
+function box(x,y,w,h,rx,c,more=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+c+'" '+more+'/>'}
+function viewBox(content){return '<svg viewBox="0 0 54 41" role="img" aria-label="由本轮导出数据绘制的板图">'+content+'</svg>'}
+function board(a){
+ let [W,H]=a.size,lo=(54-W)/2,top=4.35,m=x=>lo+x,n=y=>top+H-y;
+ let s=box(lo+.35,top+.46,W,H,.3,'#123d3422')+box(lo,top,W,H,.28,'#15534c');
+ for(let [net,l,w,p,q]of a.tracks)s+=path('M'+m(p[0])+' '+n(p[1])+'L'+m(q[0])+' '+n(q[1]),l===1?'#77b5a2':'#6791a4',w,l===2?'stroke-dasharray=".62 .32"':'');
+ for(let [ref,nu,x,y,w,net]of a.pads){
+ let bad=S.bad&&ref==='SW3'&&nu===1;
+ s+=dot(m(x),n(y),w/2,bad?'#ff6542':'#f2c779')+dot(m(x),n(y),.49,'#133b38');
+ if(ref==='J1')s+=tx(m(x),n(y)+1.89,nu===1?'G':nu-1,.74);
+ }
+ for(let [ref,p]of Object.entries(a.placed)){
+ if(ref==='J1')continue;
+ let [x,y]=[m(p[0]),n(p[1])],added=+ref.slice(2)>4;
+ s+=box(x-2.52,y-2.82,5.04,5.64,.39,'#d0dcd6')+dot(x,y,1.89,'#475656')+dot(x,y-.12,1.59,added?'#ffb35c':'#f6f2e6');
+ s+=tx(x,y+.28,ref.slice(2),1.24,'#24413e',700)+tx(x,y+4.4,ref,1,added?'#ffce89':'#e4f7ee');
+ }
+ s+=path('M'+lo+' 3.32V2.45h'+W+'v.87','#436660',.093)+tx(27,1.74,W+' mm',1.13,'#365c57');
+ s+=path('M'+(lo-1)+' '+top+'h-.83v'+H+'h.83','#436660',.093);
+ s+=tx(lo-4.5,top+H/2,'31.5',1.1,'#365c57')+tx(lo-4.5,top+H/2+1.37,'mm',.84,'#4f6e6a');
+ if(a.delta&&!S.bad)s+=box(m(24)+.35,top+.3,11.3,H-.6,.27,'none','stroke="#ffc37a" stroke-dasharray=".65 .42" stroke-width=".13"');
+ if(S.bad){
+  let q=a.pads.find(r=>r[0]==='SW3'&&r[1]===1),x=m(q[2]),y=n(q[3]);
+  s+=dot(x,y,1.55,'none','stroke="#ff7252" stroke-width=".28"')+path('M'+(x+1.5)+' '+y+'l2 4.1h12','#ff9c7b',.2);
+  s+=box(x+3.1,y+2.86,13.1,2.5,.38,'#bc4523')+tx(x+9.5,y+4.54,'SW3.1   K3 ≠ GND',1.04,'white');
+ }
+ s+=tx(27,39.4,S.bad?'错误位置叠加在通过版上 · 副本已拦截':'正视图　 /　 实线为顶层，虚线为底层',1.12,S.bad?'#b24227':'#44645d');
+ return viewBox(s);
+}
+function scheme(a){
+ let s=tx(27,3.65,'独立输入　 ·　 按下接地',1.5,'#264340'),t=Object.entries(a.placed).filter(r=>r[0]!=='J1');
+ for(let [idx,[ref,p]]of t.entries()){
+  let x=14+(idx%2)*25,y=9+Math.floor(idx/2)*9.5,w=S.bad&&ref==='SW3',c=w?'#c34324':'#086b5f';
+  let pin=a.pins.find(row=>row[0]===ref&&row[1]==='1');
+  s+=tx(x,y-2.43,ref,1.4,c)+tx(x-8.2,y+.45,pin[2],1.3,c)+tx(x+8.1,y+.45,'GND',1.2,'#375c55');
+  s+=path('M'+(x-6.45)+' '+y+'h4.5l3.5 -1.5M'+(x+1.95)+' '+y+'h4.05',c,.22);
+  s+=dot(x-1.95,y,.28,c)+dot(x+1.95,y,.28,c)+tx(x,y+2.5,w?'1 脚错误 · GND':'1, 2   　     3, 4',1.02,c);
+ }
+ for(let [r,n,net]of a.pins.filter(r=>r[0]==='J1')){
+  let x=27+(+n-1-(a.pins.filter(r=>r[0]==='J1').length-1)/2)*5.4;
+  s+=box(x-2.65,33,5.30,4.8,0,'#dcece5','stroke="white" stroke-width=".18"')+tx(x,34.74,n,1,'#4a645f')+tx(x,36.63,net,1.27,'#204f44');
+ }
+ return viewBox(s);
+}
+function result(a){
+ let dat=[['工程器件数',Object.keys(a.placed).length],['原理图 ↔ 焊盘',a.pins.length+' 脚一致'],['铜线连通与间隙','通过 · '+a.gap+' mm'],['保留走线',a.delta?a.delta.preservedTracks+' / 26':'首版基线'],['扩键影响',a.delta?'K5，K6，GND':'无'],['故障副本',S.bad?'已拦截 · SW3.1':'未注入']];
+ return '<div class="evidence"><h3>最后通过的版本 · R0'+S.revision+'</h3>'+dat.map(([k,v],i)=>'<div class="row"><span>'+k+'</span><b class="'+(i===5&&S.bad?'error':'ok')+'">'+v+'</b></div>').join('')+'<p class="dim" style="margin-top:15px">以上来自工程文件回读与几何检查。原生 ERC / DRC 另有离线验证记录。</p></div>'
+}
+function draw(){
+ const a=S.active,t=S.revision;
+ document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('on',+b.dataset.tab===tab);b.disabled=!a});
+ $('view').innerHTML=!a?'<div class="empty"><b>从一张空板开始</b><p class="dim">使用预设示例，查看真实生成结果。</p></div>':[board,scheme,result][tab](a);
+ let stats=a?[[a.size.join(' × '),'外框 / mm'],[a.pins.length,'已核对引脚'],[a.tracks.length,'铜线段']]:[['—','外框 / mm'],['—','已核对引脚'],['—','铜线段']];
+ $('metrics').innerHTML=stats.map(([x,k])=>'<div><b>'+x+'</b><small>'+k+'</small></div>').join('');
+ $('badge').textContent=a?'R0'+t+(S.bad?'  ·  保留通过版':'  ·  已生成'):'等待输入';
+ $('path').textContent=a?S.out.replaceAll('\\','/')+'/'+a.folder+'/WishKeys/WishKeys.eprj3':'本地输出　/　'+S.out;
+}
+function display(){
+ let i=Math.min(2,S.revision),fail=S.bad>0;tab=0;
+ document.querySelectorAll('nav span').forEach((el,j)=>el.className=j<i?'past':i===j?'on':'');
+ $('wish').value=S.samples[i];$('wish').readOnly=i===2;$('go').disabled=false;$('go').className=i===2?'red':'';
+ $('go').textContent=fail?'再次验证　↗':['生成四键板　↗','生成六键板　↗','注入并检查　↗'][i];
+ $('headline').textContent=fail?'接错一脚，拦下副本':['说出你想做的按键板','再加一列，原位保留','六键通过，再试一次故障'][i];
+ $('intro').textContent=fail?'系统保留了刚才通过的六键工程，错误副本没有成为新的交付版本。':['给硬件开发者的改板实验。从四键开始，扩展到六键，再验证接错一根线会发生什么。','只向右扩一列。排针由五针变七针，固定第 1 脚和原有四个按键。','故意在副本中改错一个焊盘。原理图与正确 PCB 都保持可追溯。'][i];
+ $('tag').textContent=i===2?'只改测试副本':'限定模板 · 本机生成';
+ let rows=fail?[S.result?'已拦截　'+S.result.errors[0].ref+' · 引脚 '+S.result.errors[0].pin:'已拦截　SW3 · 引脚 1',S.result?'原理图为 '+S.result.errors[0].sch+'，副本焊盘却接入 '+S.result.errors[0].pcb+'。':'原理图为 K3，副本焊盘却接入 GND。','检查发现网络不符、铜线冲突和接地断开。','保留 R02　/　详情见 blocked.json']:i===0?['先说明验收标准','按键按下接地，每键独立信号，控制器外接上拉。','生成原理图、双层 PCB、物料表和逐脚检查结果。','OMRON B3F-1000　/　12 mm 键距']:i===1?['四键基线通过　R01',Object.keys(S.active.placed).length+' 个器件，'+S.active.pins.length+' 个引脚，'+S.active.tracks.length+' 段走线。','已写入可编辑工程、物料表及逐脚对照。','最小异网间距　'+S.active.gap+' mm']:['扩键通过　R02','保留 '+(Object.keys(S.active.placed).length-S.active.delta.newParts.length)+' 个器件基准和全部 '+S.active.delta.preservedTracks+' 段旧走线。','新增 '+S.active.delta.newParts.join('、')+'。变化涉及 '+S.active.delta.affected.join('、')+'。','最小异网间距　'+S.active.gap+' mm'];
+ $('res').innerHTML='<h2 class="'+(fail?'fault':'')+'">'+rows[0]+'</h2>'+rows.slice(1).map((s,k)=>'<p class="'+(k===2?'mono':'')+'">'+s+'</p>').join('');draw();
+}
+async function perform(reset=false){
+ if(busy)return;busy=true;$('go').disabled=true;
+ try{const res=await fetch('/run',{method:'POST',headers:{'X-Wish':'__TOKEN__','Content-Type':'application/json'},body:JSON.stringify({step:S.revision,wish:$('wish').value,reset})});let obj=await res.json();if(!res.ok)throw Error(obj.error);S=obj;display()}
+ catch(e){$('res').textContent=e.message}
+ finally{busy=false;$('go').disabled=false}
+}
+$('go').onclick=()=>perform();$('reset').onclick=()=>perform(true);document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{tab=+el.dataset.tab;draw()});
+fetch('/state').then(r=>r.json()).then(v=>{S=v;display()}).catch(()=>{$('res').textContent='请用 node wishpcb/studio.js 启动本机预览。'});
+</script></body></html>
