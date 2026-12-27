@@ -15,11 +15,13 @@ function files(folder,root=folder){
 const checksums=dir=>Object.fromEntries(files(dir).map(f=>[f,sha(path.join(dir,f))]));
 function readWish(t){
  if(typeof t!=='string'||!t.trim()||t.length>260)throw Error('请给出明确的按键板约束');
- const q=t.replace(/\s+/g,'').replace(/两|二/g,'2').replace(/三/g,'3').replace(/一/g,'1');
- if(/矩阵|电池|高压|灯光|蓝牙|不同间距|旋转|改.{0,3}脚|4行|[4-9]列|[0-9]{2}列|删除|取消|移动|不要|不锁|禁止/.test(q))throw Error('需求超出模板或相互冲突，请拆分后确认');
- if(/增加1列|加1列|扩到6键/.test(q)&&/锁定|保留/.test(q))return {action:'extend',additionalColumns:1,locked:true};
- const found=q.match(/2行([23])列/);
- if(found&&/按键|按下/.test(q)&&/接地/.test(q)&&/2\.54/.test(q)&&/排针|插针/.test(q))
+ // Accept the complete request or reject it. A matching prefix may hide a conflicting constraint.
+ const q=t.trim().replace(/[，,、\s]/g,'').replace(/[。.]$/,'')
+  .replace(/两|二/g,'2').replace(/三/g,'3').replace(/一/g,'1').replace(/四/g,'4').replace(/六/g,'6');
+ if(/^(?:增加1列|加1列|扩到6键)(?:锁定|保留)(?:原|4个|原有|既有)(?:按键|键)(?:和|与)(?:排针|插针)的?(?:基准位置|位置)$/.test(q))
+  return {action:'extend',additionalColumns:1,locked:true};
+ const found=q.match(/^2行([23])列(?:独立)?按键(?:按下)?接地(?:用|使用)?(?:2\.54(?:mm|毫米)?(?:单排)?(?:排针|插针)|(?:单排)?(?:排针|插针)2\.54(?:mm|毫米)?)$/i);
+ if(found)
   return {action:'create',rows:2,columns:+found[1],pitchMm:12,connectorPitchMm:2.54,activeLow:true};
  throw Error('没有识别到受支持的结构。请由宿主生成 JSON 或参考 examples。');
 }
@@ -60,6 +62,8 @@ function run(cmd,output,base){
  const d=plan(cols);
  fs.mkdirSync(path.dirname(out),{recursive:true});
  const stage=fs.mkdtempSync(path.join(path.dirname(out),'.wp-'));
+ let promoted=false;
+ try{
  let paths;
  if(intent.action==='inject'){
   fs.cpSync(path.join(base,'WishKeys'),path.join(stage,'WishKeys'),{recursive:true});
@@ -75,13 +79,16 @@ function run(cmd,output,base){
  if(parent)report.parentDigest=sha(path.join(base,'review.json'));
  if(!review.pass){
   fs.mkdirSync(out);json(path.join(out,'blocked.json'),report);
-  // A failed staged board is never promoted. Only remove files made by this invocation.
-  fs.rmSync(stage,{recursive:true,force:true});return report;
+  return report;
  }
  if(intent.action==='inject')throw Error('故障未检出，禁止发布');
  json(path.join(stage,'review.json'),report);bom(stage,d);
  fs.writeFileSync(path.join(stage,'pins.csv'),'\ufeffRef,Pin,Schematic,PCB\r\n'+review.pins.map(row=>row.join(',')).join('\r\n')+'\r\n');
- fs.renameSync(stage,out);return report;
+ fs.renameSync(stage,out);promoted=true;return report;
+ }finally{
+  // Only this run’s private staging folder can be removed, never the input/mounted project.
+  if(!promoted)fs.rmSync(stage,{recursive:true,force:true});
+ }
 }
 if(require.main===module){
  try{
