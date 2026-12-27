@@ -1,0 +1,6 @@
+{
+  "action": "inject",
+  "ref": "SW3",
+  "pin": "1",
+  "net": "GND"
+}

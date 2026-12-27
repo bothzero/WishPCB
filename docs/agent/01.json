@@ -1,0 +1,8 @@
+{
+  "action": "create",
+  "rows": 2,
+  "columns": 2,
+  "pitchMm": 12,
+  "connectorPitchMm": 2.54,
+  "activeLow": true
+}

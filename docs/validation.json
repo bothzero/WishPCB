@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-27",
+  "model": "OpenAI GPT-6",
+  "host": "Codex",
+  "engineCommit": "2c100c6d5663e36791f2011addc2b6fbb9d7c557",
+  "node": "24.24.0",
+  "python": "3.13.0",
+  "editor": "EasyEDA Pro 4.1.140 offline",
+  "cases": [
+    {
+      "id": "01",
+      "input": {
+        "action": "create",
+        "rows": 2,
+        "columns": 2,
+        "pitchMm": 12,
+        "connectorPitchMm": 2.54,
+        "activeLow": true
+      },
+      "exit": 0,
+      "passed": true,
+      "reportDigest": "bad33bae6fc47bafa34a5e3d987273297f4df1e87c93d707490d6713701acaad",
+      "parts": 5,
+      "pins": 21,
+      "tracks": 26,
+      "sizeMm": [
+        24,
+        31.5
+      ],
+      "gapMm": 0.398,
+      "delta": null,
+      "errors": [],
+      "editor": {
+        "offline": true,
+        "boardDRC": [],
+        "schematicERC": [],
+        "pins": 21,
+        "viaCount": 0,
+        "components": 5,
+        "nets": {
+          "SW1": {
+            "1": "K1",
+            "2": "K1",
+            "3": "GND",
+            "4": "GND"
+          },
+          "SW2": {
+            "1": "K2",
+            "2": "K2",
+            "3": "GND",
+            "4": "GND"
+          },
+          "SW3": {
+            "1": "K3",
+            "2": "K3",
+            "3": "GND",
+            "4": "GND"
+          },
+          "SW4": {
+            "1": "K4",
+            "2": "K4",
+            "3": "GND",
+            "4": "GND"
+          },
+          "J1": {
+            "1": "GND",
+            "2": "K1",
+            "3": "K2",
+            "4": "K3",
+            "5": "K4"
+          }
+        },
+        "source": "bad33bae6fc47bafa34a5e3d987273297f4df1e87c93d707490d6713701acaad",
+        "files": {
+          "WishKeys.epro2": "10a5059316e242ecf9a31458cb9e0cb5d02b116e7c88d87a9d1e098e75524069",
+          "WishKeys.pdf": "f388135931d1e169e5c6580da18a5fbf7d56f5e216abbd184d02560376486337",
+          "WishKeys_Gerber.zip": "e70b08a1463872e04ffcd60101f0dd4a3499428db6d5206d9e4c1a47355a0634"
+        }
+      }
+    },
+    {
+      "id": "02",
+      "input": {
+        "action": "extend",
+        "additionalColumns": 1,
+        "locked": true
+      },
+      "exit": 0,
+      "passed": true,
+      "reportDigest": "d10062beb07f89799d5e5c830375827fd925b2246268cf12f376516da3ac93ba",
+      "parts": 7,
+      "pins": 31,
+      "tracks": 39,
+      "sizeMm": [
+        36,
+        31.5
+      ],
+      "gapMm": 0.398,
+      "delta": {
+        "unchanged": true,
+        "changed": [],
+        "lost": [],
+        "oldPins": [],
+        "newParts": [
+          "SW5",
+          "SW6"
+        ],
+        "preservedTracks": 26,
+        "affected": [
+          "K5",
+          "GND",
+          "K6"
+        ]
+      },
+      "errors": [],
+      "editor": {
+        "offline": true,
+        "boardDRC": [],
+        "schematicERC": [],
+        "pins": 31,
+        "viaCount": 0,
+        "components": 7,
+        "nets": {
+          "SW1": {
+            "1": "K1",
+            "2": "K1",
+            "3": "GND",
+            "4": "GND"
+          },
+          "SW2": {
+            "1": "K2",
+            "2": "K2",
+            "3": "GND",
+            "4": "GND"
+          },
+          "SW3": {
+            "1": "K3",
+            "2": "K3",
+            "3": "GND",
+            "4": "GND"
+          },
+          "SW4": {
+            "1": "K4",
+            "2": "K4",
+            "3": "GND",
+            "4": "GND"
+          },
+          "SW5": {
+            "1": "K5",
+            "2": "K5",
+            "3": "GND",
+            "4": "GND"
+          },
+          "SW6": {
+            "1": "K6",
+            "2": "K6",
+            "3": "GND",
+            "4": "GND"
+          },
+          "J1": {
+            "1": "GND",
+            "2": "K1",
+            "3": "K2",
+            "4": "K3",
+            "5": "K4",
+            "6": "K5",
+            "7": "K6"
+          }
+        },
+        "source": "d10062beb07f89799d5e5c830375827fd925b2246268cf12f376516da3ac93ba",
+        "files": {
+          "WishKeys.epro2": "6e5902c426a533a5443313009c9af0eae295ba21a827529a0968ee59f18b4bef",
+          "WishKeys.pdf": "ee69921f75e7af75650bb0f5b4660390caf984be123ee6d76f44ff05eea592e1",
+          "WishKeys_Gerber.zip": "1c631d9f993e0b6b199687e418341b639d95a02186f9f14670a3b5c0ca059f8d"
+        }
+      }
+    },
+    {
+      "id": "03",
+      "input": {
+        "action": "inject",
+        "ref": "SW3",
+        "pin": "1",
+        "net": "GND"
+      },
+      "exit": 2,
+      "passed": false,
+      "reportDigest": "342596286992b5905a0c9538c02086ff18ba8cd40530f190b8b8276353df080b",
+      "parts": 7,
+      "pins": 31,
+      "tracks": 39,
+      "sizeMm": [
+        36,
+        31.5
+      ],
+      "gapMm": -1.102,
+      "delta": {
+        "unchanged": false,
+        "changed": [],
+        "lost": [],
+        "oldPins": [
+          [
+            "SW3",
+            "1",
+            "K3",
+            "K3"
+          ]
+        ],
+        "newParts": [],
+        "preservedTracks": 39,
+        "affected": []
+      },
+      "errors": [
+        {
+          "rule": "pin-net",
+          "ref": "SW3",
+          "pin": "1",
+          "expected": "K3",
+          "sch": "K3",
+          "pcb": "GND"
+        },
+        {
+          "rule": "clearance",
+          "a": "K3#11",
+          "b": "SW3.1",
+          "gapMm": -1.102
+        },
+        {
+          "rule": "open",
+          "net": "GND",
+          "islands": 2
+        }
+      ]
+    }
+  ]
+}
