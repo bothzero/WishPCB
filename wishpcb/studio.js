@@ -51,7 +51,7 @@ function studio(parent=path.join(__dirname,'..','out')){
 if(require.main===module){
  const {server,dir}=studio();
  server.listen(0,'127.0.0.1',()=>{
-  console.log('愿板 · 打开 http://127.0.0.1:'+server.address().port);
+  console.log('wish JLC · 打开 http://127.0.0.1:'+server.address().port);
   console.log('本地输出目录',dir);console.log('按 Ctrl+C 关闭');
  });
 }

@@ -1,4 +1,4 @@
 interface:
-  display_name: "愿板 WishPCB"
+  display_name: "wish JLC · 可验证的工程改版"
   short_description: "把中文按键板需求转成可编辑工程，验证扩键约束并拦截接错的网络"
   default_prompt: "用 $wishpcb-agent 生成两行两列独立按键板，2.54 mm 排针，按下接地。"
